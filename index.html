@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aelira Vesper · 个人主页</title>
+<meta name="description" content="Aelira Vesper 的个人主页 — 命令行与 Python 小工具">
+<style>
+  :root {
+    --bg: #0f1117;
+    --bg2: #171a23;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.09);
+    --text: #e8eaf0;
+    --muted: #9aa3b2;
+    --accent: #7c9cff;
+    --accent2: #c08bff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(124,156,255,0.12), transparent),
+      radial-gradient(ellipse 50% 40% at 90% 10%, rgba(192,139,255,0.10), transparent),
+      radial-gradient(ellipse 70% 50% at 50% 110%, rgba(124,156,255,0.06), transparent);
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+
+  /* 头像区 */
+  .hero { text-align:center; padding: 40px 0 48px; }
+  .avatar {
+    width: 128px; height: 128px; border-radius: 50%;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 40px rgba(124,156,255,0.35);
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: .5px; }
+  .hero .sub { color: var(--muted); margin-top: 8px; font-size: 15px; }
+  .badges { margin-top: 18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .badge {
+    font-size: 13px; padding: 5px 14px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  }
+
+  /* 区块 */
+  section { margin-top: 40px; }
+  h2 {
+    font-size: 18px; font-weight: 600; margin-bottom: 16px;
+    display:flex; align-items:center; gap:8px;
+  }
+  h2::after { content:""; flex:1; height:1px; background: var(--border); }
+
+  .about p { color: var(--muted); font-size: 15px; }
+  .about .hi { color: var(--text); font-size: 17px; font-weight: 600; }
+
+  /* 项目卡片 */
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 18px 16px; text-decoration: none; color: inherit;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); background: rgba(124,156,255,0.06); }
+  .card .name { font-size: 16px; font-weight: 600; display:flex; align-items:center; gap:8px; }
+  .card .lang {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(124,156,255,0.15); color: var(--accent);
+  }
+  .card .desc { font-size: 13.5px; color: var(--muted); flex:1; }
+  .card .meta { font-size: 12px; color: var(--muted); display:flex; gap:14px; }
+
+  /* 页脚 */
+  footer { margin-top: 56px; text-align:center; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); text-decoration:none; }
+  footer a:hover { text-decoration:underline; }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 32px 16px 48px; }
+    .avatar { width: 104px; height: 104px; }
+    .hero h1 { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 头像区 -->
+  <header class="hero">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/316355347?v=4" alt="Aelira Vesper 的头像">
+    <h1>Aelira Vesper</h1>
+    <p class="sub">在手机上捣鼓命令行和 Python 小工具 🛠️</p>
+    <div class="badges">
+      <span class="badge">🐍 Python</span>
+      <span class="badge">⌨️ 命令行</span>
+      <span class="badge">📱 Termux</span>
+      <span class="badge">🦀 GitHub</span>
+    </div>
+  </header>
+
+  <!-- 关于我 -->
+  <section class="about">
+    <h2>👋 关于我</h2>
+    <p class="hi">你好呀,欢迎来到我的小站!</p>
+    <p>我叫 Aelira Vesper,是个正在学编程的新人。我喜欢用命令行搞定事情——写的工具都追求<b>零第三方依赖、纯 Python 标准库</b>,因为这样在任何地方都能直接跑起来。下面的项目都是我在手机上用 Termux 写出来的,会慢慢更新。</p>
+  </section>
+
+  <!-- 项目 -->
+  <section>
+    <h2>📦 我的项目</h2>
+    <div class="grid">
+
+      <a class="card" href="https://github.com/AeliraVesper/todo-cli">
+        <div class="name">todo-cli <span class="lang">Python</span></div>
+        <div class="desc">极简命令行待办管理工具,零第三方依赖,纯 Python 标准库。</div>
+        <div class="meta"><span>🗂️ 待办</span><span>⭐ 0</span></div>
+      </a>
+
+      <a class="card" href="https://github.com/AeliraVesper/grepit">
+        <div class="name">grepit <span class="lang">Python</span></div>
+        <div class="desc">递归搜索本地文件内容的工具,零第三方依赖,纯 Python 标准库。</div>
+        <div class="meta"><span>🔍 搜索</span><span>⭐ 0</span></div>
+      </a>
+
+      <a class="card" href="https://github.com/AeliraVesper/mdkb">
+        <div class="name">mdkb <span class="lang">Python</span></div>
+        <div class="desc">我的 Python 小项目,敬请期待更多内容~</div>
+        <div class="meta"><span>📚 知识</span><span>⭐ 0</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer>
+    由 <a href="https://github.com/AeliraVesper">@AeliraVesper</a> 用 ❤️ 维护 · 托管于 GitHub Pages
+  </footer>
+
+</div>
+</body>
+</html>
